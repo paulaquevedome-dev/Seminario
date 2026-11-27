@@ -3,7 +3,7 @@
 Proyecto: Sistema de Análisis Estático de Seguridad (SAST)
 Estudiante: Paula Jimena Quevedo Medina
 Fecha: 2026-11-14
-Commit revisado: (El hash de tu último commit de la semana 5)
+
 
 ## 1. Herramientas y criterios
 
