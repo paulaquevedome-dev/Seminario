@@ -12,7 +12,7 @@
 - **Devuelve:** Un diccionario con el resultado del análisis:
   - `vulnerable` (bool): `True` si encuentra contraseñas en texto plano, `False` en caso contrario.
   - `hallazgos` (list): Lista de cadenas con las líneas o patrones detectados.
-- **Supuestos:** El analizador busca patrones comunes de asignación insegura (ej. `password =`, `passwd =`, `api_key =`) seguidos de cadenas de texto sin cifrar. Se ignoran los comentarios y variables de entorno (`os.environ`).
+- **Supuestos:** El analizador busca patrones comunes de asignación insegura (como `password =`, `passwd =`, `api_key =`, `secret =`) seguidos de literales entre comillas, excluyendo líneas con `os.getenv`.
 - **Casos límite:** 
   1. Cadena de código vacía (`""`).
   2. Código que usa variables de entorno seguras (`os.getenv()`).
@@ -26,6 +26,8 @@
 Asegúrate de tener instalado `pytest` y ejecuta el siguiente comando en la terminal:
 ```bash
 pytest -v
+
+```
 
 
 
@@ -41,6 +43,41 @@ Herramienta de análisis estático de código en Python diseñada para detectar 
 ## 3. Instalación
 Clona el repositorio e instala las dependencias de desarrollo y pruebas en tu entorno local:
 ```bash
-git clone [https://github.com/paulaquevedome-dev/Seminario.git](https://github.com/paulaquevedome-dev/Seminario.git)
+git clone [https://github.com/paulaquevedome-dev/Seminario.git]
 cd Proyecto_sast
 pip install pytest ruff
+
+```
+## 4. Ejecución 
+Este proyecto es una librería de análisis estático (motor SAST). Se integra importando la función principal en tus scripts de Python o pruebas unitarias:
+
+from sast_engine import detectar_credenciales_inseguras
+
+codigo = "password = 'mi_clave_123'"
+resultado = detectar_credenciales_inseguras(codigo)
+print(resultado)
+
+## 5. Pruebas
+Las pruebas unitarias cubren casos normales, casos límite y control de errores. Ejecútalas con pytest en tu terminal:
+
+pytest -v
+
+## 6. Estructura del Proyecto
+
+-sast_engine.py: Motor principal de análisis estático basado en expresiones regulares.
+
+-test_sast.py: Suite de pruebas unitarias con pytest.
+
+-pyproject.toml: Configuración del linter Ruff.
+
+-revision_seguridad.md: Informe formal de auditoría y revisión de seguridad.
+
+-bitacora_ia.md: Bitácora del uso de asistentes de IA.
+
+## 7. Uso de IA
+Se utilizó Gemini para apoyar el diseño de expresiones regulares, casos de prueba, revisión de seguridad y redacción de documentación, verificando cada sugerencia con pytest, ruff y la bitácora.
+
+## 8. Autor y Licencia
+-Desarrolladora: Paula Jimena Quevedo Medina
+
+-Licencia: Uso académico / MIT
