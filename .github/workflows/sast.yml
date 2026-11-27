@@ -1,0 +1,32 @@
+name: Pipeline SAST Universitario
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  analizar-y-probar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.10+
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar herramientas de pruebas y calidad
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest ruff
+
+      - name: Ejecutar linter Ruff en motor y pruebas
+        run: |
+          ruff check --select E,F,B,S sast_engine.py database.py app.py
+
+      - name: Ejecutar pruebas unitarias con pytest
+        run: |
+          pytest -v

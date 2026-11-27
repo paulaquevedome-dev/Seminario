@@ -1,8 +1,8 @@
-# Bitácora de uso de IA
+# Bitácora de uso de IA semana 5
 
-Proyecto: Sistema de Análisis Estático de Seguridad (SAST)[cite: 17]
-Estudiante: Paula Jimena Quevedo Medina[cite: 17]
-Funcionalidad: HU-01 Detección automática de contraseñas en texto plano[cite: 19]
+Proyecto: Sistema de Análisis Estático de Seguridad (SAST)
+Estudiante: Paula Jimena Quevedo Medina
+Funcionalidad: HU-01 Detección automática de contraseñas en texto plano
 Asistente usado: Gemini (Modo Chat)
 
 ## Entradas
@@ -62,7 +62,7 @@ La primera versión de la expresión regular consideraba válida una contraseña
 El asistente de código me ayudó significativamente a diseñar expresiones regulares robustas y a estructurar con rapidez los casos de prueba iniciales. El uso de TDD (escribir las pruebas en rojo primero) fue clave para atrapar errores lógicos de falsos positivos antes de consolidar el código final. Aprendí que la supervisión humana es indispensable para rechazar propuestas de la IA que caen en sobreingeniería y no se adaptan a las restricciones de hardware y red del proyecto.
 
 
-# Bitácora de uso de IA
+# Bitácora de uso de IA semana 6
 
 Proyecto: Sistema de Análisis Estático de Seguridad (SAST)
 Estudiante: Paula Jimena Quevedo Medina
